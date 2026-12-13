@@ -146,7 +146,7 @@ export function RoundsList() {
                   </p>
                   <p className="flex items-center gap-1.5">
                     <Users size={13} className="text-moss-700" />
-                    {activeCount} / {round.capacity}
+                    <span dir="ltr">{activeCount} / {round.capacity}</span>
                   </p>
                   <p className="flex items-center gap-1.5">
                     <MapPin size={13} className="text-moss-700" />

@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Plus, Search, SlidersHorizontal } from 'lucide-react';
 import { useDemo } from '@/context/DemoStore';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -13,10 +13,10 @@ import { CourseFormModal } from '@/components/features/CourseFormModal';
 import { visibleCourses } from '@/lib/domain';
 import type { Course } from '@/types/domain';
 
-export function CoursesCatalog() {
-  const params = useSearchParams();
+export function CoursesCatalog({ initialQuery = '' }: { initialQuery?: string }) {
+  const router = useRouter();
   const { state, dict, role, currentUser } = useDemo();
-  const [query, setQuery] = useState(params.get('q') ?? '');
+  const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<'all' | Course['category']>('all');
   const [level, setLevel] = useState<'all' | Course['level']>('all');
   const [creating, setCreating] = useState(false);
@@ -42,6 +42,7 @@ export function CoursesCatalog() {
     setQuery('');
     setCategory('all');
     setLevel('all');
+    router.replace('/courses');
   };
 
   return (
@@ -105,7 +106,7 @@ export function CoursesCatalog() {
           </div>
         </div>
         <p className="mt-3 text-[11px] font-semibold text-ink-500" data-testid="course-count">
-          {filtered.length} / {courses.length}
+          <span dir="ltr">{filtered.length} / {courses.length}</span>
         </p>
       </div>
 
@@ -126,4 +127,10 @@ export function CoursesCatalog() {
       {creating ? <CourseFormModal open onClose={() => setCreating(false)} /> : null}
     </div>
   );
+}
+
+export function CoursesCatalogRoute() {
+  const params = useSearchParams();
+  const query = params.get('q') ?? '';
+  return <CoursesCatalog key={query} initialQuery={query} />;
 }

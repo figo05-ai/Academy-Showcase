@@ -44,6 +44,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
         />
       ) : null}
       <aside
+        id="app-sidebar"
         className={cn(
           'app-sidebar flex flex-col bg-forest-950 text-cream-50 shadow-2xl transition-transform duration-200 lg:translate-x-0 lg:rtl:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full',

@@ -289,7 +289,7 @@ export default function DashboardPage() {
             />
             <div className="overflow-x-auto">
               <table className="w-full min-w-[36rem] text-start text-xs">
-                <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500">
+                <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500 whitespace-nowrap">
                   <tr>
                     <th className="px-5 py-3 text-start">{dict.common.course}</th>
                     <th className="px-4 py-3 text-start">{dict.common.level}</th>

@@ -200,7 +200,7 @@ export function CourseDetail() {
                         </p>
                         <div className="mt-2 flex items-center justify-between">
                           <span className="text-[10px] font-bold text-ink-500">
-                            {round.capacity - seatsRemaining(state, round)} / {round.capacity} ·{' '}
+                            <span dir="ltr">{round.capacity - seatsRemaining(state, round)} / {round.capacity}</span>{' · '}
                             {dict.common.seatsLeft} {seatsRemaining(state, round)}
                           </span>
                           <Link href={`/rounds/view/?id=${round.id}`} className="text-[10px] font-extrabold text-moss-700 hover:underline">

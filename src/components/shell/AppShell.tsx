@@ -15,6 +15,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
 
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSidebarOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [sidebarOpen]);
+
   return (
     <div className="min-h-screen">
       <a
@@ -25,7 +34,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </a>
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div className="app-main flex min-h-screen flex-col">
-        <Header onMenu={() => setSidebarOpen(true)} />
+        <Header onMenu={() => setSidebarOpen(true)} menuOpen={sidebarOpen} />
         <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           {children}
         </main>

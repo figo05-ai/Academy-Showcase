@@ -150,7 +150,7 @@ export function RoundDetail() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[34rem] text-xs">
-                  <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500">
+                  <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500 whitespace-nowrap">
                     <tr>
                       <th className="px-5 py-3 text-start">{dict.admin.student}</th>
                       <th className="px-4 py-3 text-start">{dict.common.progress}</th>

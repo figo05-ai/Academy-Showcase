@@ -2,19 +2,38 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Bell, ChevronDown, Globe2, Menu, Search } from 'lucide-react';
 import { useDemo } from '@/context/DemoStore';
 import { cn } from '@/lib/cn';
 
-export function Header({ onMenu }: { onMenu: () => void }) {
+export function Header({ onMenu, menuOpen }: { onMenu: () => void; menuOpen?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const { dict, locale, setLocale, role, currentUser, state, markAllNotificationsRead, markNotificationRead } = useDemo();
   const [query, setQuery] = useState('');
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const notificationRef = useRef<HTMLDivElement>(null);
   const notifications = state.notifications.filter((item) => item.userId === currentUser.id);
   const unread = notifications.filter((item) => !item.read).length;
+
+  useEffect(() => {
+    if (!notificationsOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (notificationRef.current && !notificationRef.current.contains(event.target as Node)) {
+        setNotificationsOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setNotificationsOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [notificationsOpen]);
 
   const section = pathname.startsWith('/admin')
     ? dict.nav.admin
@@ -38,6 +57,8 @@ export function Header({ onMenu }: { onMenu: () => void }) {
           onClick={onMenu}
           className="rounded-xl border border-cream-300 bg-cream-50 p-2 text-forest-900 lg:hidden"
           aria-label={dict.common.menu}
+          aria-expanded={menuOpen}
+          aria-controls="app-sidebar"
           data-testid="mobile-menu"
         >
           <Menu size={18} />
@@ -63,7 +84,7 @@ export function Header({ onMenu }: { onMenu: () => void }) {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder={dict.common.searchPlaceholder}
+              placeholder={dict.common.searchShort}
               aria-label={dict.common.search}
               className="h-9 w-52 rounded-xl border border-cream-300 bg-cream-50 ps-9 pe-3 text-xs text-forest-950 outline-none transition focus:w-64 focus:border-moss-600 focus:ring-2 focus:ring-moss-100"
             />
@@ -84,13 +105,14 @@ export function Header({ onMenu }: { onMenu: () => void }) {
             {role === 'student' ? dict.roles.student : role === 'courseAdmin' ? dict.roles.courseAdmin : dict.roles.supervisor}
           </span>
 
-          <div className="relative">
+          <div className="relative" ref={notificationRef}>
             <button
               type="button"
               onClick={() => setNotificationsOpen((open) => !open)}
               className="relative grid h-9 w-9 place-items-center rounded-xl border border-cream-300 bg-cream-50 text-forest-900 transition hover:border-moss-600"
               aria-label={dict.common.notifications}
               aria-expanded={notificationsOpen}
+              aria-haspopup="dialog"
               data-testid="notifications-button"
             >
               <Bell size={16} />
@@ -102,7 +124,11 @@ export function Header({ onMenu }: { onMenu: () => void }) {
             </button>
 
             {notificationsOpen ? (
-              <div className="absolute end-0 top-11 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-cream-200 bg-cream-50 p-3 shadow-2xl">
+              <div
+                role="dialog"
+                aria-label={dict.common.notificationsTitle}
+                className="absolute end-0 top-11 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-cream-200 bg-cream-50 p-3 shadow-2xl"
+              >
                 <div className="flex items-center justify-between border-b border-cream-200 pb-2">
                   <span className="text-xs font-extrabold text-forest-900">{dict.common.notificationsTitle}</span>
                   {unread > 0 ? (

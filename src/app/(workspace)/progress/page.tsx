@@ -168,6 +168,7 @@ function ProjectEditor({ round }: { round: Round }) {
   });
   const [error, setError] = useState('');
   const course = courseById(state, round.courseId);
+  const projectLocked = Boolean(project && (project.status === 'approved' || project.status === 'published'));
 
   const validate = () => {
     if (!form.title.trim() || !form.description.trim()) {
@@ -199,6 +200,7 @@ function ProjectEditor({ round }: { round: Round }) {
             value={form.title}
             onChange={(event) => setForm({ ...form, title: event.target.value })}
             placeholder={dict.progress.projectTitle}
+            disabled={projectLocked}
             data-testid="project-title"
           />
         </Field>
@@ -207,6 +209,7 @@ function ProjectEditor({ round }: { round: Round }) {
             value={form.description}
             onChange={(event) => setForm({ ...form, description: event.target.value })}
             placeholder={dict.progress.projectDescription}
+            disabled={projectLocked}
             data-testid="project-description"
           />
         </Field>
@@ -216,6 +219,7 @@ function ProjectEditor({ round }: { round: Round }) {
             onChange={(event) => setForm({ ...form, links: event.target.value })}
             placeholder="https://"
             dir="ltr"
+            disabled={projectLocked}
           />
         </Field>
 
@@ -237,6 +241,7 @@ function ProjectEditor({ round }: { round: Round }) {
           <div className="flex flex-wrap gap-2">
             <Button
               variant="secondary"
+              disabled={projectLocked}
               onClick={() => {
                 if (!validate()) return;
                 saveProjectDraft(round.id, form);
@@ -251,7 +256,7 @@ function ProjectEditor({ round }: { round: Round }) {
                 submitProject(round.id, form);
                 notify(dict.progress.projectSubmittedMessage);
               }}
-              disabled={project?.status === 'published'}
+              disabled={projectLocked}
               data-testid="submit-project"
             >
               <Send size={14} />
@@ -260,9 +265,9 @@ function ProjectEditor({ round }: { round: Round }) {
           </div>
         </div>
 
-        {project?.published ? (
+        {projectLocked ? (
           <p className="flex items-center gap-1.5 rounded-lg bg-moss-100/50 px-3 py-2 text-[11px] font-bold text-moss-700">
-            <BadgeCheck size={14} /> {dict.progress.projectPublished}
+            <BadgeCheck size={14} /> {project?.published ? dict.progress.projectPublished : dict.progress.projectApproved}
           </p>
         ) : null}
 

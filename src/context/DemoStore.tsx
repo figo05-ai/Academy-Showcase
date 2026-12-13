@@ -109,6 +109,45 @@ const roleUsers: Record<Role, string> = {
 const now = () => new Date().toISOString();
 const uid = (prefix: string) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
+const projectSatisfiesRound = (state: DemoState, roundId: string, userId: string) => {
+  const round = state.rounds.find((item) => item.id === roundId);
+  if (!round?.projectRequired) return true;
+  return state.projects.some(
+    (project) =>
+      project.roundId === roundId &&
+      project.userId === userId &&
+      (project.status === 'approved' || project.status === 'published'),
+  );
+};
+
+const ensureEligibleCertificate = (
+  state: DemoState,
+  userId: string,
+  courseId: string,
+  roundId: string,
+  projectApprovedOverride = false,
+): Certificate[] => {
+  if (state.certificates.some((certificate) => certificate.userId === userId && certificate.courseId === courseId)) {
+    return state.certificates;
+  }
+  if (!projectApprovedOverride && !projectSatisfiesRound(state, roundId, userId)) {
+    return state.certificates;
+  }
+  return [
+    {
+      id: uid('cert'),
+      code: `MADAR-CERT-${new Date().getFullYear()}-${String(state.certificates.length + 30).padStart(3, '0')}`,
+      userId,
+      courseId,
+      roundId,
+      status: 'eligible',
+      issuedAt: now(),
+      claimedAt: null,
+    },
+    ...state.certificates,
+  ];
+};
+
 const normalize = (raw: unknown): DemoState => {
   if (!raw || typeof raw !== 'object') return INITIAL_STATE;
   const candidate = raw as Partial<DemoState>;
@@ -203,7 +242,9 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   const markAllNotificationsRead = useCallback(() => {
     setState((prev) => ({
       ...prev,
-      notifications: prev.notifications.map((item) => ({ ...item, read: true })),
+      notifications: prev.notifications.map((item) =>
+        item.userId === prev.currentUserId ? { ...item, read: true } : item,
+      ),
     }));
   }, []);
 
@@ -391,27 +432,10 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
           ? enrollment.completedSessionIds.filter((id) => id !== sessionId)
           : [...enrollment.completedSessionIds, sessionId];
         const progress = sessions.length ? Math.round((done.length / sessions.length) * 100) : 0;
-        let certificates = prev.certificates;
-        if (progress === 100) {
-          const exists = prev.certificates.some(
-            (cert) => cert.userId === prev.currentUserId && cert.courseId === courseId,
-          );
-          if (!exists) {
-            certificates = [
-              {
-                id: uid('cert'),
-                code: `MADAR-CERT-${new Date().getFullYear()}-${String(prev.certificates.length + 30).padStart(3, '0')}`,
-                userId: prev.currentUserId,
-                courseId,
-                roundId: enrollment.roundId,
-                status: 'eligible',
-                issuedAt: now(),
-                claimedAt: null,
-              },
-              ...prev.certificates,
-            ];
-          }
-        }
+        const certificates =
+          progress === 100
+            ? ensureEligibleCertificate(prev, prev.currentUserId, courseId, enrollment.roundId)
+            : prev.certificates;
         return {
           ...prev,
           certificates,
@@ -536,8 +560,25 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       setState((prev) => {
         const project = prev.projects.find((item) => item.id === projectId);
         if (!project) return prev;
+        let certificates = prev.certificates;
+        if (status === 'approved') {
+          const round = prev.rounds.find((item) => item.id === project.roundId);
+          const enrollment = prev.enrollments.find(
+            (item) => item.roundId === project.roundId && item.userId === project.userId,
+          );
+          if (round && enrollment && enrollment.progress >= 100) {
+            certificates = ensureEligibleCertificate(
+              prev,
+              project.userId,
+              round.courseId,
+              project.roundId,
+              true,
+            );
+          }
+        }
         return {
           ...prev,
+          certificates,
           projects: prev.projects.map((item) =>
             item.id === projectId ? { ...item, status, feedback } : item,
           ),

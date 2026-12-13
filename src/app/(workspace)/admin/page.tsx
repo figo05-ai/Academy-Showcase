@@ -124,11 +124,11 @@ export default function AdminPage() {
           <CardHeader
             title={dict.admin.courseTable}
             subtitle={role === 'supervisor' ? dict.common.allCourses : dict.admin.scopedNote}
-            action={<span className="text-[10px] font-bold text-ink-500">{courses.length}</span>}
+            action={<span className="whitespace-nowrap text-[10px] font-bold text-ink-500">{courses.length} {dict.admin.courseCount}</span>}
           />
           <div className="overflow-x-auto">
             <table className="w-full min-w-[46rem] text-xs">
-              <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500">
+              <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500 whitespace-nowrap">
                 <tr>
                   <th className="px-5 py-3 text-start">{dict.common.course}</th>
                   <th className="px-4 py-3 text-start">{dict.common.category}</th>
@@ -181,7 +181,7 @@ export default function AdminPage() {
           <CardHeader title={dict.admin.roundTable} subtitle={dict.rounds.subtitle} />
           <div className="overflow-x-auto">
             <table className="w-full min-w-[48rem] text-xs">
-              <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500">
+              <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500 whitespace-nowrap">
                 <tr>
                   <th className="px-5 py-3 text-start">{dict.common.round}</th>
                   <th className="px-4 py-3 text-start">{dict.common.course}</th>
@@ -226,7 +226,7 @@ export default function AdminPage() {
           <CardHeader title={dict.admin.enrollmentsTab} subtitle={dict.admin.enrollmentStatus} />
           <div className="overflow-x-auto">
             <table className="w-full min-w-[46rem] text-xs">
-              <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500">
+              <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500 whitespace-nowrap">
                 <tr>
                   <th className="px-5 py-3 text-start">{dict.admin.student}</th>
                   <th className="px-4 py-3 text-start">{dict.common.course}</th>
@@ -327,7 +327,7 @@ export default function AdminPage() {
           />
           <div className="overflow-x-auto">
             <table className="w-full min-w-[42rem] text-xs">
-              <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500">
+              <thead className="bg-cream-100/70 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-500 whitespace-nowrap">
                 <tr>
                   <th className="px-5 py-3 text-start">{dict.common.name}</th>
                   <th className="px-4 py-3 text-start">{dict.admin.role}</th>
