@@ -11,7 +11,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { StatusBadge } from '@/components/features/StatusBadge';
 import { QrGlyph } from '@/components/features/CertificateDocument';
-import { courseById, roundById, userById } from '@/lib/domain';
+import { courseById, roundById, userById, visibleCourses } from '@/lib/domain';
 import { formatDate } from '@/lib/format';
 
 export default function CertificatesPage() {
@@ -124,7 +124,10 @@ export default function CertificatesPage() {
     );
   }
 
-  const certificates = state.certificates;
+  const scopedCourseIds = new Set(visibleCourses(state, currentUser).map((course) => course.id));
+  const certificates = state.certificates.filter(
+    (item) => role === 'supervisor' || scopedCourseIds.has(item.courseId),
+  );
   const eligible = certificates.filter((item) => item.status === 'eligible');
   const issued = certificates.filter((item) => item.status !== 'eligible');
 

@@ -111,6 +111,8 @@ Captured from the running build into `docs/screenshots/`:
 - `13-mobile-courses.png`
 - `14-mobile-cohorts.png`
 - `15-mobile-admin.png`
+- `16-cohort-detail.png`
+- `17-student-cohort-detail.png`
 
 ## Known gaps
 

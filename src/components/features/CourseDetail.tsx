@@ -22,7 +22,7 @@ import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Avatar } from '@/components/ui/Avatar';
 import { StatusBadge } from '@/components/features/StatusBadge';
 import { CourseFormModal } from '@/components/features/CourseFormModal';
-import { courseById, courseSessions, enrollmentFor, seatsRemaining } from '@/lib/domain';
+import { canManageCourse, courseById, courseSessions, enrollmentFor, seatsRemaining } from '@/lib/domain';
 import { formatCurrency, formatDate } from '@/lib/format';
 
 const typeLabel = {
@@ -58,7 +58,7 @@ export function CourseDetail() {
   const enrollment = rounds
     .map((round) => enrollmentFor(state, round.id, currentUser.id))
     .find(Boolean);
-  const canManage = role !== 'student';
+  const canManage = canManageCourse(currentUser, course);
 
   return (
     <div className="animate-rise">

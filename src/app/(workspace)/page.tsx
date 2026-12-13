@@ -237,13 +237,22 @@ export default function DashboardPage() {
   const scopedIds = new Set(scopedCourses.map((course) => course.id));
   const scopedRounds = state.rounds.filter((round) => scopedIds.has(round.courseId));
   const activeRounds = scopedRounds.filter((round) => round.status === 'active');
-  const students = state.users.filter((user) => user.role === 'student');
+  const scopedStudentIds = new Set(
+    state.enrollments
+      .filter((enrollment) => scopedRounds.some((round) => round.id === enrollment.roundId))
+      .map((enrollment) => enrollment.userId),
+  );
+  const students = state.users.filter(
+    (user) => user.role === 'student' && (role === 'supervisor' || scopedStudentIds.has(user.id)),
+  );
   const pendingProjects = state.projects.filter(
     (project) =>
       ['submitted', 'under_review'].includes(project.status) &&
       scopedRounds.some((round) => round.id === project.roundId),
   );
-  const certificateQueue = state.certificates.filter((item) => item.status === 'eligible');
+  const certificateQueue = state.certificates.filter(
+    (item) => item.status === 'eligible' && scopedIds.has(item.courseId),
+  );
 
   return (
     <div className="animate-rise">

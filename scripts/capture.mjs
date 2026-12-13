@@ -47,6 +47,7 @@ async function main() {
     await shot('02-course-catalog.png', '/courses');
     await shot('03-course-detail.png', '/courses/view/?id=c1');
     await shot('04-cohorts.png', '/rounds');
+    await shot('17-student-cohort-detail.png', '/rounds/view/?id=r1');
     await shot('05-student-progress.png', '/progress');
     await shot('06-certificates.png', '/certificates');
     await shot('07-public-verification.png', '/verify?code=MADAR-CERT-2026-014');
@@ -56,6 +57,7 @@ async function main() {
     await shot('08-supervisor-dashboard.png', '/');
     await shot('09-admin-operations.png', '/admin');
     await shot('10-admin-progress-review.png', '/progress');
+    await shot('16-cohort-detail.png', '/rounds/view/?id=r1');
 
     await page.getByTestId('locale-toggle').click();
     await shot('11-dashboard-english-ltr.png', '/');

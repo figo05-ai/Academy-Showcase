@@ -70,7 +70,14 @@ export function RoundDetail() {
   const roster = activeEnrollmentsForRound(state, round.id);
   const myEnrollment = enrollmentFor(state, round.id, currentUser.id);
   const seats = seatsRemaining(state, round);
-  const isAdmin = role !== 'student';
+  const isAdmin =
+    role === 'supervisor' ||
+    Boolean(
+      role === 'courseAdmin' &&
+        course &&
+        (course.assignedAdminIds.includes(currentUser.id) ||
+          currentUser.assignedCourseIds.includes(course.id)),
+    );
 
   return (
     <div className="animate-rise">
@@ -113,12 +120,14 @@ export function RoundDetail() {
         }
       />
 
-      <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
+      <div className={isAdmin ? 'grid gap-5 lg:grid-cols-[1.6fr_1fr]' : 'grid gap-5'}>
+        {isAdmin ? (
         <div className="space-y-5">
+          {isAdmin ? (
           <Card>
             <CardHeader
               title={dict.rounds.roster}
-              subtitle={`${roster.length} / ${round.capacity} · ${seats} ${dict.common.seatsLeft}`}
+              subtitle={`${roster.length} ${dict.common.students} · ${dict.common.capacity} ${round.capacity} · ${seats} ${dict.common.seatsLeft}`}
               action={
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-cream-100 px-2.5 py-1.5 font-mono text-[11px] font-bold text-forest-900">
                   {round.invitationCode}
@@ -196,6 +205,7 @@ export function RoundDetail() {
               </div>
             )}
           </Card>
+          ) : null}
 
           {isAdmin ? (
             <Card>
@@ -234,6 +244,7 @@ export function RoundDetail() {
             </Card>
           ) : null}
         </div>
+        ) : null}
 
         <div className="space-y-5">
           <Card>
