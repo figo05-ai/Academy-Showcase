@@ -1,6 +1,9 @@
 # Demo Guide
 
-**Live demo:** <https://academy-showcase.vercel.app>
+**Live showcase:** <https://academy-showcase.vercel.app><br/>
+**Production platform:** <https://landscape-tech-office.com>
+
+This guide covers the independent showcase, not the production platform.
 
 ## Run it
 

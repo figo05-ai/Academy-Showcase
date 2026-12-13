@@ -1,4 +1,8 @@
-# Frontend Architecture
+# Showcase Frontend Architecture
+
+This document covers the **public showcase only**. The production Academy system is a separate
+Laravel + Next.js application documented in [Production Architecture](PRODUCTION-ARCHITECTURE.md)
+and [Frontend Architecture](FRONTEND-ARCHITECTURE.md).
 
 ## 1. Overview
 

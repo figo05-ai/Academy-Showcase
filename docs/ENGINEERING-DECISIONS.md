@@ -1,6 +1,8 @@
 # Engineering Decisions
 
-Short records of the choices that shape the showcase, with the trade-offs accepted.
+Short records of the choices that shape the **public showcase**. Production architecture decisions
+are documented in [Production Architecture](PRODUCTION-ARCHITECTURE.md) and
+[Backend Architecture](BACKEND-ARCHITECTURE.md).
 
 ## ADR-001 — Static export instead of a server runtime
 

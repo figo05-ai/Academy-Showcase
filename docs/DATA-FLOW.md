@@ -1,7 +1,9 @@
-# Data Flow
+# Showcase Data Flow
 
-This document follows the actual client-side transitions in `src/context/DemoStore.tsx` and the
-pages that call them. There is no server, database, queue, or background worker.
+This document follows the showcase's client-side transitions in `src/context/DemoStore.tsx` and the
+pages that call them. There is no server, database, queue, or background worker in the showcase.
+
+Production workflows are documented in [Business Logic](BUSINESS-LOGIC.md) and [API Design](API-DESIGN.md).
 
 ## 1. State boundary
 

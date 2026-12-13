@@ -3,8 +3,10 @@
 ## 1. Scope
 
 This document covers the independent `Academy-Showcase` application only. The production Academy
-LMS, its repository, database, environment files, infrastructure, and users are out of scope and
-were not accessed to build this demo.
+LMS is a separate private system documented at a sanitized level in
+[Production Architecture](PRODUCTION-ARCHITECTURE.md), [Authentication](AUTHENTICATION.md), and
+[Authorization](AUTHORIZATION.md). Production infrastructure, credentials, and customer data are
+not published.
 
 ## 2. Trust boundary
 

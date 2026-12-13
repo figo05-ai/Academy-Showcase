@@ -1,7 +1,11 @@
 # Validation
 
-Fresh validation of the current release. Results are from the local static export and the public
-deployment, not copied from earlier reports.
+> **Scope note:** this is the recorded validation of the showcase application. The later
+> documentation-only full-stack upgrade did not modify application code, dependencies,
+> screenshots, or deployment configuration, and did not rerun the application build.
+
+Recorded validation of the showcase release. Results are from the local static export and the public
+deployment.
 
 ## Environment
 

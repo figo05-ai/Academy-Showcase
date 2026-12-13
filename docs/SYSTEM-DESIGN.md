@@ -1,7 +1,10 @@
-# System Design
+# Showcase System Design
 
-This document describes the domain model and workflows implemented by the showcase. It reflects
-the synthetic demo, not the production Academy system.
+This document describes the synthetic showcase domain model. The production Academy domain and
+workflows are documented in [Business Logic](BUSINESS-LOGIC.md), [Database Architecture](DATABASE-ARCHITECTURE.md),
+and [Production Architecture](PRODUCTION-ARCHITECTURE.md).
+
+This document reflects the synthetic demo, not the production Academy system.
 
 ## 1. Domain model
 
