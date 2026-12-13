@@ -132,3 +132,48 @@ scenarios deterministic and avoids cross-test interference on a shared static se
 must not be implicitly opened.
 
 **Trade-off:** others may not reuse the code until the owner chooses a license.
+
+## ADR-014 — RTL/LTR with logical properties and typed dictionaries
+
+**Decision:** Arabic is the default `dir="rtl"` layout; English switches `lang`/`dir` and swaps a
+typed dictionary. Components use logical properties (`margin-inline`, `padding-inline`,
+`inset-inline`, `ps-*`, `pe-*`, `start-*`, `end-*`) rather than left/right overrides.
+
+**Why:** a mirrored layout should come from one component tree, not a duplicated RTL stylesheet.
+Logical properties keep navigation, cards, tables, and modals aligned in both directions.
+
+**Trade-off:** some directional icons and decorative elements need explicit `rtl:` transforms. Mixed
+Arabic/English content and Western digits still require bidi-aware formatting.
+
+## ADR-015 — Accessibility built into the primitives
+
+**Decision:** implement skip links, focus-visible rings, modal focus trapping, Escape close, focus
+return, labelled form fields, `aria-current`, and text-plus-colour status in the shared primitives.
+
+**Why:** accessibility is a product requirement and is cheapest to enforce once in reusable
+components rather than per page.
+
+**Trade-off:** the project owns this behavior instead of inheriting it from a component library. A
+formal WCAG audit has not been performed.
+
+## ADR-016 — Responsive shell with an overflow guard
+
+**Decision:** desktop sidebar at `lg`, off-canvas drawer below it, wrapping header controls, and a
+Playwright guard that checks 390/768/1024/1440 px for horizontal overflow, including admin roles.
+
+**Why:** dense tables and RTL controls are the most likely source of mobile clipping. The guard
+turns that into a test failure rather than a visual review item.
+
+**Trade-off:** the guard checks page-level overflow, not every internal scroll container or visual
+regression.
+
+## ADR-017 — Browser-side certificate SVG generation
+
+**Decision:** render the certificate preview as DOM, then generate an SVG string in the browser for
+download. Escape all interpolated values with `escapeXml`.
+
+**Why:** a static site cannot run a PDF service. An SVG download demonstrates the credential layout
+without adding a server, font pipeline, or PDF dependency.
+
+**Trade-off:** the download is not a PDF, the QR is a decorative matrix rather than a scannable
+encoding, and no external credential registry exists. The UI labels the certificate as simulated.

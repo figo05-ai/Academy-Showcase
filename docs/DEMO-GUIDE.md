@@ -1,5 +1,7 @@
 # Demo Guide
 
+**Live demo:** <https://academy-showcase.vercel.app>
+
 ## Run it
 
 ```bash
@@ -47,7 +49,7 @@ and a full cohort disables enrollment.
 1. Open **البرامج التدريبية** → **تصميم شبكات الري**.
 2. As the student, toggle curriculum sessions to completed.
 3. At 100%, the enrollment becomes `completed` and an `eligible` certificate is created.
-4. Open **الشهادات** to see the claim action.
+4. Open **الشهادات** to see the claim action for the eligible record. Claiming moves it directly to `claimed`; an admin can instead issue it, which moves it to `issued` and exposes the download.
 
 ### 3. Project submission and review
 
@@ -109,6 +111,19 @@ locale, and notifications return to the initial state.
 - Certificates and QR glyphs are synthetic and clearly labelled.
 - Downloads are generated in the browser as SVG.
 - No data is sent anywhere.
+
+## Related documentation
+
+- [Frontend Architecture](ARCHITECTURE.md)
+- [Data Flow](DATA-FLOW.md)
+- [System Design](SYSTEM-DESIGN.md)
+- [Engineering Decisions](ENGINEERING-DECISIONS.md)
+- [Development Guide](DEVELOPMENT-GUIDE.md)
+- [Feature Matrix](FEATURE-MATRIX.md)
+- [Roadmap](ROADMAP.md)
+- [Security Overview](SECURITY-OVERVIEW.md)
+- [Validation](VALIDATION.md)
+- [Screenshot Gallery](SCREENSHOT-GALLERY.md)
 
 ## Troubleshooting
 

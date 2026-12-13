@@ -43,12 +43,20 @@ No real student, instructor, customer, or company data is present.
 
 Do not deploy this demo as a real LMS or reuse its guards as an authorization layer.
 
+### Certificate simulation boundaries
+
+- Eligibility, issuance, claiming, and verification operate only on synthetic local records.
+- The QR glyph is a deterministic decorative matrix, not a scannable encoding.
+- The SVG download is generated in the browser; no PDF service or external registry exists.
+- `issued` and `claimed` records verify; `eligible` records do not.
+- No certificate represents a real accreditation or identity.
+
 ## 5. Secrets and configuration
 
 - No `.env` files, API keys, tokens, database URLs, or deployment credentials are included.
 - No build step contacts a private service.
 - Fonts are self-hosted packages; there is no runtime font request.
-- `vercel.json` contains only a framework marker and no secrets.
+- `vercel.json` contains the framework/build command and public security headers only; no secrets.
 
 ## 6. Client-side risks
 
@@ -88,17 +96,21 @@ values pass through `escapeXml` before entering the SVG.
   and two Fontsource packages.
 - Development dependencies: TypeScript, ESLint, Tailwind/PostCSS, Vitest, Playwright, and `serve`.
 - `package-lock.json` is committed for reproducible installs.
-- `npm audit` is not run as part of the demo scripts; run it in CI or before publication and review
-  findings in context.
+- Fresh `npm audit` result: **0 vulnerabilities** (production and full dependency tree).
+- Run `npm audit` in CI and re-check after dependency changes.
 
 ## 10. Deployment guidance
 
 - Host the `out/` directory on a static host.
-- Add standard security headers at the host or CDN, for example:
-  - `Content-Security-Policy` restricting scripts to self
-  - `X-Content-Type-Options: nosniff`
-  - `Referrer-Policy: strict-origin-when-cross-origin`
-  - `Permissions-Policy` disabling unused features
+- The current `vercel.json` applies:
+  - `Content-Security-Policy` with `default-src 'self'`, self scripts/styles, data/blob images, self
+    fonts, no objects, and `frame-ancestors 'none'`;
+  - `X-Content-Type-Options: nosniff`;
+  - `Referrer-Policy: strict-origin-when-cross-origin`;
+  - `Permissions-Policy` disabling camera, microphone, geolocation, payment, USB, and browsing topics;
+  - `X-Frame-Options: DENY`.
+- The CSP allows `'unsafe-inline'` for scripts and styles because the Next.js static export emits inline
+  bootstrap/style markup. It was validated against the application and its assets before deployment.
 - Do not attach the production Academy domain, repository secrets, or deployment pipeline.
 - Keep the demo on a separate Vercel project or static bucket.
 

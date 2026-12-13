@@ -6,6 +6,10 @@ enrollment, graduation projects, administration, and verifiable certificates.
 Everything in this repository is **synthetic**. There is no backend, no database, no
 authentication service, no production API, and no connection to any real academy.
 
+> **Live demo:** [academy-showcase.vercel.app](https://academy-showcase.vercel.app)
+>
+> Static Next.js export on Vercel. No environment variables, server runtime, or production connection.
+
 ![Student dashboard](docs/screenshots/01-student-dashboard.png)
 
 ## What this is
@@ -42,6 +46,12 @@ management platform as a working product rather than a set of mockups.
 | Mobile dashboard | Mobile administration |
 | --- | --- |
 | ![Mobile dashboard](docs/screenshots/12-mobile-dashboard.png) | ![Mobile admin](docs/screenshots/15-mobile-admin.png) |
+
+## Screenshot gallery
+
+All 17 approved screenshots are grouped by student, courses, cohorts, progress, administration,
+and certificates in the [screenshot gallery](docs/SCREENSHOT-GALLERY.md). The images are captured
+from the built application with synthetic data.
 
 ## Feature modules
 
@@ -95,9 +105,9 @@ management platform as a working product rather than a set of mockups.
 | Styling | Tailwind CSS 4.3, scoped design tokens |
 | Icons | Lucide React |
 | Fonts | Self-hosted Cairo Variable and Manrope Variable (Fontsource, OFL) |
-| State | React Context + typed reducer-style actions + `localStorage` |
+| State | React Context + typed action functions + `localStorage` |
 | Unit tests | Vitest 4 |
-| E2E tests | Playwright 1.65 (Chromium desktop + Pixel 5) |
+| E2E tests | Playwright 1.66 (Chromium desktop + Pixel 5) |
 
 ## Quick start
 
@@ -148,8 +158,8 @@ runtime, so dynamic route segments would not exist at build time in a static exp
 ## Synthetic dataset
 
 - Fictional academy **MADAR Academy** and a fictional technical/landscape training context.
-- 8 courses, 3 instructors, 14 students, 2 staff roles, 4 cohorts, 42 sessions, 16 enrollments,
-  5 projects, 3 certificates, 7 activity entries, and notifications.
+- 8 courses, 3 instructors, 14 students, 2 staff roles, 4 cohorts, 45 sessions, 16 enrollments,
+  5 projects, 3 certificates, 7 activity entries, and 5 notifications.
 - Stable IDs (`c1`, `r1`, `u-student-1`, `MADAR-CERT-2026-014`) so tests and docs stay deterministic.
 - No real people, emails, phone numbers, credentials, companies, or production identifiers.
 - Demo emails use the reserved-looking `@madar.demo` domain; certificate codes are prefixed
@@ -183,15 +193,69 @@ flowchart LR
 
 No request leaves the browser for application data. Fonts and assets are bundled at build time.
 
+## Data flow
+
+Every workflow follows the same boundary: a route calls a typed `DemoProvider` action, the action
+computes the next immutable `DemoState`, and the provider persists the snapshot and re-renders all
+consumers.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant Page as Route component
+    participant Store as DemoProvider
+    participant LS as localStorage
+
+    User->>Page: Enroll / submit project / review / issue
+    Page->>Store: typed action
+    Store->>Store: validate + compute next DemoState
+    Store->>LS: persist snapshot
+    Store-->>Page: new context value
+    Page-->>User: updated progress, status, feedback, certificate
+```
+
+Detailed transitions for enrollment, projects, certificates, and verification are in
+[Data Flow](docs/DATA-FLOW.md).
+
+## Deployment
+
+| Setting | Value |
+| --- | --- |
+| Project | `academy-showcase` |
+| Framework | Next.js |
+| Root directory | repository root |
+| Node.js | 22.x |
+| Build command | `npm run build` |
+| Output directory | Next.js default static export (`out`) |
+| Runtime | Static only; no serverless functions |
+| Environment variables | None |
+
+The Vercel configuration adds CSP, `nosniff`, referrer, permissions, and frame-protection headers.
+See [Security overview](docs/SECURITY-OVERVIEW.md).
+
+## Limitations
+
+- No real authentication, authorization, database, API, payments, attendance, exams, or gradebook.
+- Role switching and page guards are UI simulations, not a security boundary.
+- Certificates, QR glyphs, verification, and downloads are synthetic and local.
+- Project files are links, not uploads.
+- State is per browser/profile in `localStorage`; there is no multi-user synchronization.
+- The demo is intentionally smaller than the inspected production platform.
+
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [System design](docs/SYSTEM-DESIGN.md)
-- [Feature matrix](docs/FEATURE-MATRIX.md)
-- [Engineering decisions](docs/ENGINEERING-DECISIONS.md)
-- [Demo guide](docs/DEMO-GUIDE.md)
-- [Security overview](docs/SECURITY-OVERVIEW.md)
-- [Validation](docs/VALIDATION.md)
+- [Frontend architecture](docs/ARCHITECTURE.md) — App Router, shells, components, context, persistence, RTL/LTR.
+- [Data flow](docs/DATA-FLOW.md) — dashboard, catalog, enrollment, projects, administration, certificates, verification.
+- [System design](docs/SYSTEM-DESIGN.md) — entities, roles, workflows, state machines.
+- [Feature matrix](docs/FEATURE-MATRIX.md) — implemented, simulated, and out-of-scope capabilities.
+- [Engineering decisions](docs/ENGINEERING-DECISIONS.md) — architecture, static export, state, certificates, accessibility.
+- [Development guide](docs/DEVELOPMENT-GUIDE.md) — setup, commands, tests, build, troubleshooting.
+- [Demo guide](docs/DEMO-GUIDE.md) — guided workflows and demo limitations.
+- [Roadmap](docs/ROADMAP.md) — current baseline, suggested improvements, excluded scope.
+- [Security overview](docs/SECURITY-OVERVIEW.md) — static boundary, synthetic data, headers, audit.
+- [Validation](docs/VALIDATION.md) — fresh tests, build, responsive and live checks.
+- [Screenshot gallery](docs/SCREENSHOT-GALLERY.md) — all 17 captioned images.
 
 ## Independence and confidentiality
 

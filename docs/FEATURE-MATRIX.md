@@ -1,5 +1,8 @@
 # Feature Matrix
 
+See [Data Flow](DATA-FLOW.md) for the actual transitions and [Roadmap](ROADMAP.md) for
+suggested follow-ups.
+
 Status vocabulary:
 
 - **Implemented** — works in the static demo and is covered by automated tests or manual browser
@@ -80,6 +83,7 @@ Status vocabulary:
 | Project draft save | Implemented | `/progress` | Manual verification |
 | Project submit and revision | Implemented | `/progress` | E2E project test |
 | Review queue | Implemented | `/progress` (admin) | E2E project test |
+| `under_review` status | Not set by UI | Model/queue only | Status exists but no action assigns it |
 | Mandatory review feedback | Implemented | `ReviewCard` | E2E project test |
 | Approve / request changes | Implemented | `/progress` (admin) | E2E project test |
 | Student sees feedback | Implemented | `/progress` (student) | E2E project test |
@@ -108,7 +112,7 @@ Status vocabulary:
 | --- | --- | --- | --- |
 | Eligibility display | Implemented | `/certificates` | Manual verification |
 | Issue certificate | Implemented | `/certificates` (admin) | Manual verification |
-| Claim certificate | Implemented | `/certificates` (student) | Manual verification |
+| Claim certificate | Implemented | `/certificates` (student) | Claim is exposed for `eligible` records and sets `claimed` directly |
 | Certificate preview | Implemented | `/certificates/preview/?id=` | Screenshot 07 |
 | Browser-side SVG download | Implemented | `CertificateDocument` | Manual verification |
 | Print layout | Implemented | `CertificateDocument` | Manual verification |
@@ -116,6 +120,8 @@ Status vocabulary:
 | Case-insensitive code matching | Implemented | `verifiedCertificate` | Unit tests |
 | Reject eligible-only codes | Implemented | `verifiedCertificate` | Unit tests + E2E |
 | QR code | Simulated | `QrGlyph` | Labelled `SIMULATED` |
+| Issued certificate download | Implemented | `/certificates/preview/?id=` | Browser SVG download |
+| `issued → claimed` transition | Not included | — | No UI action; issued records are downloadable |
 | Real credential authority | Not included | — | No external registry |
 
 ## 8. Cross-cutting
@@ -128,6 +134,7 @@ Status vocabulary:
 | E2E tests | Implemented | 22 Playwright runs (11 × 2 projects) |
 | Responsive verification | Implemented | 390/768/1024/1440 overflow checks |
 | Console-error check | Implemented | E2E console test |
+| Dependency audit | Implemented | `npm audit` — 0 vulnerabilities |
 | Reduced motion | Implemented | `globals.css` |
 | Keyboard focus and modal trap | Implemented | `Modal.tsx` |
 | Real authentication | Not included | Role switch only |

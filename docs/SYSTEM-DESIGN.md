@@ -32,6 +32,7 @@ erDiagram
         string instructorId
         string[] assignedAdminIds
         boolean published
+        boolean featured
     }
     SESSION {
         string id
@@ -44,6 +45,8 @@ erDiagram
         string id
         string courseId
         string code
+        string titleAr
+        string titleEn
         enum status
         number capacity
         date startDate
@@ -65,8 +68,11 @@ erDiagram
         string roundId
         string userId
         string title
+        string description
+        string links
         enum status
         number revision
+        string feedback
         boolean published
     }
     CERTIFICATE {
@@ -84,6 +90,8 @@ erDiagram
         string nameAr
         string nameEn
         string email
+        string titleAr
+        string titleEn
         enum role
         boolean active
         string[] assignedCourseIds
@@ -106,7 +114,7 @@ erDiagram
 | Transition cohort status | No | Assigned only | All |
 | Cancel/reactivate enrollment | No | Scoped rounds | All |
 | View user directory | No | Scoped students | All users |
-| Issue certificates | No | Yes | Yes |
+| Issue certificates | No | Yes (scoped) | Yes (all) |
 | View audit feed | No | Yes | Yes |
 
 Authorization is enforced by both navigation filtering and page-level guards. The demo is explicit
@@ -190,7 +198,8 @@ stateDiagram-v2
 - A student has at most one project per cohort.
 - Saving keeps the project in `draft`; submitting increments `revision`, stamps `submittedAt`, and
   clears previous feedback.
-- Review requires non-empty feedback. Approval and rejection both notify the student.
+- The review UI requires non-empty feedback before a decision. Approval and rejection both notify the student; the provider action itself does not validate the string.
+- `under_review` exists in the model and the admin queue, but the current UI does not set it.
 - Only approved projects can be published to the gallery.
 - Publishing sets status to `published`; unpublishing returns it to `approved`.
 
@@ -200,13 +209,17 @@ stateDiagram-v2
 stateDiagram-v2
     [*] --> eligible: enrollment completed
     eligible --> issued: admin issues
-    issued --> claimed: student claims
+    eligible --> claimed: student claims
+    issued --> [*]: preview / download
     claimed --> [*]
 ```
 
 - Eligibility is computed from a completed enrollment or 100% progress in any round of the course.
 - Issuing stamps `issuedAt`, appends an audit entry, and notifies the student.
-- Claiming stamps `claimedAt`.
+- The student certificate page exposes the claim action for `eligible` records; claiming stamps
+  `claimedAt` directly. It does not require an intermediate `issued` state.
+- `claimCertificate` has no status guard of its own; the page UI limits the action to `eligible`.
+- Issued certificates show preview/download; the UI has no `issued → claimed` transition.
 - Public verification accepts `issued` and `claimed` only. `eligible` records are not valid
   credentials yet.
 - Certificate codes are compared case-insensitively after trimming whitespace.
