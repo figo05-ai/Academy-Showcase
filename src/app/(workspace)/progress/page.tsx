@@ -360,16 +360,18 @@ function AdminReview() {
                       <span className="text-[10px] font-semibold text-ink-500">
                         {formatDate(project.submittedAt, locale)}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          publishProject(project.id, !project.published);
-                          notify(project.published ? dict.admin.projectUnpublished : dict.admin.projectPublished);
-                        }}
-                        className="text-[10px] font-extrabold text-moss-700 hover:underline"
-                      >
-                        {project.published ? dict.admin.unpublishProject : dict.admin.publishProject}
-                      </button>
+                      {['approved', 'published'].includes(project.status) ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            publishProject(project.id, !project.published);
+                            notify(project.published ? dict.admin.projectUnpublished : dict.admin.projectPublished);
+                          }}
+                          className="text-[10px] font-extrabold text-moss-700 hover:underline"
+                        >
+                          {project.published ? dict.admin.unpublishProject : dict.admin.publishProject}
+                        </button>
+                      ) : null}
                     </div>
                   </div>
                 );

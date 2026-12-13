@@ -23,9 +23,12 @@ or copied from another project.
 | Lint | `npm run lint` | Pass — 0 errors, 0 warnings |
 | Type check | `npm run typecheck` | Pass — no diagnostics |
 | Unit tests | `npm test` | Pass — 18/18 tests in 1 file |
-| Production build | `npm run build` | Pass — 12 static routes generated |
+| Production build | `npm run build` | Pass — 12 static pages generated (11 route entries + generated not-found) |
 | E2E | `npm run test:e2e` | Pass — 22/22 runs (11 tests × 2 projects) |
-| Screenshots | `npm run screenshots` | Pass — 15 PNGs captured from the built app |
+| Screenshots | `npm run screenshots` | Pass — 17 PNGs captured from the built app |
+| Dependency audit | `npm audit` | Pass — 0 vulnerabilities |
+| Certificate download | Playwright download check | Pass — valid SVG containing the certificate code |
+| Asset failures | Playwright response listener | None — all local routes and assets returned 2xx |
 
 ### Build output
 
@@ -45,6 +48,9 @@ Route (app)
 
 ○  (Static)  prerendered as static content
 ```
+
+Next reports 12 generated static pages; the route table lists 11 entries plus the generated
+not-found artifact.
 
 ## Unit test coverage
 

@@ -575,18 +575,23 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   );
 
   const publishProject = useCallback((projectId: string, published: boolean) => {
-    setState((prev) => ({
-      ...prev,
-      projects: prev.projects.map((project) =>
-        project.id === projectId
-          ? {
-              ...project,
-              published,
-              status: published ? 'published' : 'approved',
-            }
-          : project,
-      ),
-    }));
+    setState((prev) => {
+      const project = prev.projects.find((item) => item.id === projectId);
+      if (!project) return prev;
+      if (published && project.status !== 'approved' && project.status !== 'published') return prev;
+      return {
+        ...prev,
+        projects: prev.projects.map((item) =>
+          item.id === projectId
+            ? {
+                ...item,
+                published,
+                status: published ? 'published' : 'approved',
+              }
+            : item,
+        ),
+      };
+    });
   }, []);
 
   const issueCertificate = useCallback((certificateId: string) => {

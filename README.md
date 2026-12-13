@@ -199,6 +199,10 @@ This repository was built as a separate project. It does not copy the production
 application, does not read its environment files or databases, does not include its proprietary
 installers, and does not call its APIs. See [Security overview](docs/SECURITY-OVERVIEW.md).
 
+## Third-party notices
+
+Font and dependency notices are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ## License
 
 No open-source license is granted. This is a proprietary demonstration project; all rights are
