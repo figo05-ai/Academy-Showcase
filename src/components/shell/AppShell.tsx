@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDemo } from '@/context/DemoStore';
 import { Sidebar } from './Sidebar';
 import { Header } from './Header';
@@ -10,6 +10,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { dict } = useDemo();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -32,9 +33,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         {dict.common.skipToContent}
       </a>
-      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} triggerRef={menuButtonRef} />
       <div className="app-main flex min-h-screen flex-col">
-        <Header onMenu={() => setSidebarOpen(true)} menuOpen={sidebarOpen} />
+        <Header onMenu={() => setSidebarOpen(true)} menuOpen={sidebarOpen} menuButtonRef={menuButtonRef} />
         <main id="main" className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           {children}
         </main>

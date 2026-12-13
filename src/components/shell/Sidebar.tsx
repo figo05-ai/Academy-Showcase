@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import {
   Award,
   BookOpen,
@@ -18,6 +19,19 @@ import { useDemo } from '@/context/DemoStore';
 import { cn } from '@/lib/cn';
 import type { Role } from '@/types/domain';
 
+const DESKTOP_QUERY = '(min-width: 1024px)';
+
+const subscribeDesktop = (callback: () => void) => {
+  const query = window.matchMedia(DESKTOP_QUERY);
+  query.addEventListener('change', callback);
+  return () => query.removeEventListener('change', callback);
+};
+
+const getDesktopSnapshot = () => window.matchMedia(DESKTOP_QUERY).matches;
+const getDesktopServerSnapshot = () => false;
+
+const useIsDesktop = () => useSyncExternalStore(subscribeDesktop, getDesktopSnapshot, getDesktopServerSnapshot);
+
 const items = [
   { href: '/', key: 'dashboard', icon: LayoutDashboard, student: true, admin: true },
   { href: '/courses', key: 'courses', icon: BookOpen, student: true, admin: true },
@@ -28,10 +42,64 @@ const items = [
   { href: '/verify', key: 'verify', icon: Globe2, student: true, admin: true },
 ] as const;
 
-export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function Sidebar({
+  open,
+  onClose,
+  triggerRef,
+}: {
+  open: boolean;
+  onClose: () => void;
+  triggerRef?: React.RefObject<HTMLButtonElement | null>;
+}) {
   const pathname = usePathname();
   const { dict, role, currentUser, setRole, resetDemo, notify, locale } = useDemo();
   const isAdmin = role !== 'student';
+  const isDesktop = useIsDesktop();
+  const isDrawer = !isDesktop;
+  const drawerOpen = isDrawer && open;
+  const asideRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!isDrawer) return;
+    if (open) {
+      previouslyFocused.current = document.activeElement as HTMLElement | null;
+      closeRef.current?.focus();
+      return;
+    }
+    const target = triggerRef?.current ?? previouslyFocused.current;
+    target?.focus();
+    previouslyFocused.current = null;
+  }, [open, isDrawer, triggerRef]);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const node = asideRef.current;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !node) return;
+      const focusable = Array.from(
+        node.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), select:not([disabled])'),
+      ).filter((element) => element.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = overflow;
+    };
+  }, [drawerOpen]);
 
   return (
     <>
@@ -45,11 +113,15 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
       ) : null}
       <aside
         id="app-sidebar"
+        ref={asideRef}
+        role={isDrawer ? 'dialog' : undefined}
+        aria-modal={isDrawer ? true : undefined}
+        aria-label={isDrawer ? dict.nav.workspace : dict.brand.academy}
+        inert={isDrawer && !open ? true : undefined}
         className={cn(
           'app-sidebar flex flex-col bg-forest-950 text-cream-50 shadow-2xl transition-transform duration-200 lg:translate-x-0 lg:rtl:translate-x-0',
           open ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full',
         )}
-        aria-label={dict.brand.academy}
       >
         <div className="flex items-start justify-between border-b border-white/10 px-5 py-5">
           <Link href="/" className="group flex items-center gap-3" onClick={onClose}>
@@ -63,7 +135,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
               </span>
             </span>
           </Link>
-          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-cream-300 hover:bg-white/10 lg:hidden" aria-label={dict.common.close}>
+          <button ref={closeRef} type="button" onClick={onClose} className="rounded-lg p-1.5 text-cream-300 hover:bg-white/10 lg:hidden" aria-label={dict.common.close}>
             <X size={18} />
           </button>
         </div>

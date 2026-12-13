@@ -638,7 +638,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   const issueCertificate = useCallback((certificateId: string) => {
     setState((prev) => {
       const certificate = prev.certificates.find((item) => item.id === certificateId);
-      if (!certificate) return prev;
+      if (!certificate || certificate.status !== 'eligible') return prev;
       return {
         ...prev,
         certificates: prev.certificates.map((item) =>
@@ -676,14 +676,18 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const claimCertificate = useCallback((certificateId: string) => {
-    setState((prev) => ({
-      ...prev,
-      certificates: prev.certificates.map((item) =>
-        item.id === certificateId
-          ? { ...item, status: 'claimed', claimedAt: now() }
-          : item,
-      ),
-    }));
+    setState((prev) => {
+      const certificate = prev.certificates.find((item) => item.id === certificateId);
+      if (!certificate || certificate.status !== 'issued') return prev;
+      return {
+        ...prev,
+        certificates: prev.certificates.map((item) =>
+          item.id === certificateId
+            ? { ...item, status: 'claimed', claimedAt: now() }
+            : item,
+        ),
+      };
+    });
   }, []);
 
   const value = useMemo<DemoContextValue>(

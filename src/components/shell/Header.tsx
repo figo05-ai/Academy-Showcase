@@ -7,7 +7,15 @@ import { Bell, ChevronDown, Globe2, Menu, Search } from 'lucide-react';
 import { useDemo } from '@/context/DemoStore';
 import { cn } from '@/lib/cn';
 
-export function Header({ onMenu, menuOpen }: { onMenu: () => void; menuOpen?: boolean }) {
+export function Header({
+  onMenu,
+  menuOpen,
+  menuButtonRef,
+}: {
+  onMenu: () => void;
+  menuOpen?: boolean;
+  menuButtonRef?: React.Ref<HTMLButtonElement>;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const { dict, locale, setLocale, role, currentUser, state, markAllNotificationsRead, markNotificationRead } = useDemo();
@@ -53,12 +61,14 @@ export function Header({ onMenu, menuOpen }: { onMenu: () => void; menuOpen?: bo
     <header className="sticky top-0 z-30 border-b border-cream-200 bg-cream-100/90 backdrop-blur-md">
       <div className="flex min-h-16 flex-wrap items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={onMenu}
           className="rounded-xl border border-cream-300 bg-cream-50 p-2 text-forest-900 lg:hidden"
           aria-label={dict.common.menu}
           aria-expanded={menuOpen}
           aria-controls="app-sidebar"
+          aria-haspopup="dialog"
           data-testid="mobile-menu"
         >
           <Menu size={18} />

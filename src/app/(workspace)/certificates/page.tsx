@@ -78,9 +78,11 @@ export default function CertificatesPage() {
                     <div className="min-w-0 flex-1">
                       <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink-500">{dict.certificates.code}</p>
                       <p className="mt-1 truncate font-mono text-xs font-bold text-forest-900">{certificate.code}</p>
-                      <p className="mt-1 text-[10px] text-ink-500">
-                        {dict.certificates.issuedOn}: {formatDate(certificate.issuedAt, locale)}
-                      </p>
+                      {certificate.status === 'eligible' ? null : (
+                        <p className="mt-1 text-[10px] text-ink-500">
+                          {dict.certificates.issuedOn}: {formatDate(certificate.issuedAt, locale)}
+                        </p>
+                      )}
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-cream-200 px-5 py-3">
@@ -89,6 +91,8 @@ export default function CertificatesPage() {
                     </Link>
                     <div className="flex items-center gap-2">
                       {certificate.status === 'eligible' ? (
+                        <span className="text-[10px] font-bold text-ink-500">{dict.certificates.awaitingIssue}</span>
+                      ) : certificate.status === 'issued' ? (
                         <Button
                           size="sm"
                           onClick={() => {
