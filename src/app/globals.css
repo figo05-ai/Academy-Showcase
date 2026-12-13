@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Cairo Variable', 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-forest-950: #0b2119;
+  --color-forest-900: #102b21;
+  --color-forest-800: #163a2c;
+  --color-forest-700: #1f4c39;
+  --color-moss-700: #2f6f4e;
+  --color-moss-600: #3f8560;
+  --color-moss-100: #dcebe1;
+  --color-cream-50: #fbf8f1;
+  --color-cream-100: #f4efe4;
+  --color-cream-200: #e9e1d2;
+  --color-cream-300: #d9cebb;
+  --color-ink-900: #1a2923;
+  --color-ink-700: #34483e;
+  --color-ink-500: #66776e;
+  --color-gold-600: #9b7740;
+  --color-gold-500: #b08a4f;
+  --color-gold-100: #f3e7d3;
+  --color-rose-50: #fff1f2;
+  --color-rose-200: #fecdd3;
+  --color-rose-700: #be123c;
+  --color-blue-50: #eff6ff;
+  --color-blue-200: #bfdbfe;
+  --color-blue-700: #1d4ed8;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-cream-200);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-cream-100);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(176, 138, 79, 0.09), transparent 28rem),
+      var(--color-cream-100);
+    color: var(--color-ink-900);
+    font-family: 'Cairo Variable', 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "kern" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[lang="en"] body {
+    font-family: 'Manrope Variable', 'Cairo Variable', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: var(--color-gold-500);
+    color: var(--color-forest-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Manrope Variable', 'Cairo Variable', sans-serif;
+  }
+
+  .paper-grid {
+    background-image:
+      linear-gradient(rgba(26, 41, 35, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26, 41, 35, 0.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(244, 239, 228, 0.22) transparent;
+  }
+
+  .thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(26, 41, 35, 0.2) transparent;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.certificate-paper {
+  background:
+    linear-gradient(135deg, rgba(176, 138, 79, 0.09), transparent 45%),
+    #fffdf7;
+  box-shadow: 0 24px 70px -28px rgba(16, 43, 33, 0.45);
+}
+
+.certificate-rule {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-gold-500) 0,
+    var(--color-gold-500) 8px,
+    transparent 8px,
+    transparent 14px
+  );
+}
+
+.course-pattern {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.18), transparent 22%),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.12), transparent 20%),
+    linear-gradient(135deg, rgba(11, 33, 25, 0.28), transparent 55%);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+.app-sidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 18rem;
+  z-index: 40;
+}
+
+.app-main {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .app-main {
+    margin-inline-start: 18rem;
+  }
+
+  .app-sidebar {
+    transform: none;
+    translate: none;
+  }
+}
